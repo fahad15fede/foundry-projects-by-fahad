@@ -2,17 +2,17 @@
 pragma solidity ^0.8.20;
 
 import {Test} from "forge-std/Test.sol";
-import {UsaidToken} from "../../src/tokens/UsaidToken.sol";
+import {ERC20Token} from "../../src/tokens/ERC20Token.sol";
 
-contract UsaidTokenTest is Test {
-    UsaidToken private token;
+contract ERC20TokenTest is Test {
+    ERC20Token private token;
     address private owner;
     address private user;
 
     function setUp() external {
         owner = address(this);
         user = address(0x123);
-        token = new UsaidToken(1_000 ether);
+        token = new ERC20Token(1_000 ether);
     }
 
     function testInitialSupply() external view {

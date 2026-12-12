@@ -2,13 +2,13 @@
 pragma solidity ^0.8.20;
 
 import {Script} from "forge-std/Script.sol";
-import {UsaidToken} from "../../src/tokens/UsaidToken.sol";
+import {ERC721NFT} from "../../src/tokens/ERC721NFT.sol";
 
-contract DeployUsaidToken is Script {
+contract DeployERC721NFT is Script {
     function run() external {
-        uint256 initialSupply = vm.envUint("INITIAL_SUPPLY");
+        string memory baseURI = vm.envString("NFT_BASE_URI");
         vm.startBroadcast();
-        new UsaidToken(initialSupply);
+        new ERC721NFT(baseURI);
         vm.stopBroadcast();
     }
 }

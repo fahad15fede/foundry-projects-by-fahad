@@ -3,17 +3,17 @@ pragma solidity ^0.8.20;
 
 import {Test} from "forge-std/Test.sol";
 import {Pausable} from "@openzeppelin/contracts/utils/Pausable.sol";
-import {UsaidUSD} from "../../src/tokens/UsaidUSD.sol";
+import {PausableERC20Token} from "../../src/tokens/PausableERC20Token.sol";
 
-contract UsaidUSDTest is Test {
-    UsaidUSD private token;
+contract PausableERC20TokenTest is Test {
+    PausableERC20Token private token;
     address private owner;
     address private user;
 
     function setUp() external {
         owner = address(this);
         user = address(0x123);
-        token = new UsaidUSD(100 ether);
+        token = new PausableERC20Token(100 ether);
     }
 
     function testMintBurnAndPause() external {

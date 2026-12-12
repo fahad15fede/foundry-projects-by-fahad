@@ -2,17 +2,17 @@
 pragma solidity ^0.8.20;
 
 import {Test} from "forge-std/Test.sol";
-import {UsaidNFT} from "../../src/tokens/UsaidNFT.sol";
+import {ERC721NFT} from "../../src/tokens/ERC721NFT.sol";
 
-contract UsaidNFTTest is Test {
-    UsaidNFT private nft;
+contract ERC721NFTTest is Test {
+    ERC721NFT private nft;
     address private owner;
     address private user;
 
     function setUp() external {
         owner = address(this);
         user = address(0x123);
-        nft = new UsaidNFT("ipfs://base/");
+        nft = new ERC721NFT("ipfs://base/");
     }
 
     function testMintAndTokenURI() external {

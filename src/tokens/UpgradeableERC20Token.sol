@@ -8,11 +8,11 @@ import {
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import {UUPSUpgradeable} from "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol";
 
-contract UsaidUSDV1 is Initializable, ERC20PausableUpgradeable, OwnableUpgradeable, UUPSUpgradeable {
+contract UpgradeableERC20Token is Initializable, ERC20PausableUpgradeable, OwnableUpgradeable, UUPSUpgradeable {
     uint256[49] private __gap;
 
     function initialize(uint256 initialSupply) external initializer {
-        __ERC20_init("UsaidUSD", "USUSD");
+        __ERC20_init("Upgradeable ERC-20 Token", "UERC20");
         __ERC20Pausable_init();
         __Ownable_init(msg.sender);
         _mint(msg.sender, initialSupply);
@@ -37,7 +37,7 @@ contract UsaidUSDV1 is Initializable, ERC20PausableUpgradeable, OwnableUpgradeab
     function _authorizeUpgrade(address) internal override onlyOwner {}
 }
 
-contract UsaidUSDV2 is UsaidUSDV1 {
+contract UpgradeableERC20TokenV2 is UpgradeableERC20Token {
     uint256 public mintLimit;
 
     function initializeV2(uint256 mintLimit_) external reinitializer(2) {
